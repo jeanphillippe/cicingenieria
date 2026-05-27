@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CIC Ingeniería &amp; Construcción</title>
+  <style>
+    /* ===========================
+       RESET & VARIABLES
+    =========================== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --red:      #8C1C1C;
+      --red-mid:  #a82222;
+      --red-light:#f7eaea;
+      --dark:     #1a1a1a;
+      --mid:      #555;
+      --muted:    #888;
+      --border:   #e4e4e4;
+      --bg:       #ffffff;
+      --bg-alt:   #f8f6f6;
+      --white:    #ffffff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Trebuchet MS", Helvetica, sans-serif;
+      color: var(--mid);
+      background: var(--bg);
+      line-height: 1.7;
+    }
+
+    a { color: var(--red); text-decoration: none; }
+    a:hover { color: var(--red-mid); }
+    img { max-width: 100%; height: auto; display: block; }
+
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+    .section       { padding: 80px 0; }
+    .section-alt   { background: var(--bg-alt); }
+
+    .section-title {
+      font-size: 2rem;
+      color: var(--dark);
+      font-weight: 700;
+      margin-bottom: 10px;
+      line-height: 1.2;
+    }
+    .section-title span { color: var(--red); }
+
+    .divider {
+      width: 48px; height: 3px;
+      background: var(--red);
+      margin: 10px 0 32px;
+      border-radius: 2px;
+    }
+
+    .section-lead {
+      font-size: 1rem;
+      color: var(--muted);
+      margin-bottom: 48px;
+      max-width: 600px;
+    }
+
+    /* ===========================
+       NAVBAR
+    =========================== */
+    #navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      background: rgba(255,255,255,0.97);
+      backdrop-filter: blur(8px);
+      border-bottom: 2px solid var(--border);
+      transition: box-shadow 0.3s;
+    }
+    #navbar.scrolled { box-shadow: 0 2px 20px rgba(0,0,0,0.08); }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 24px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .nav-logo { height: 44px; width: auto; }
+
+    .nav-links {
+      display: flex; gap: 28px; list-style: none;
+    }
+    .nav-links a {
+      color: var(--mid);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -3px; left: 0; right: 100%;
+      height: 2px;
+      background: var(--red);
+      transition: right 0.25s;
+    }
+    .nav-links a:hover { color: var(--red); }
+    .nav-links a:hover::after { right: 0; }
+
+    /* ===========================
+       HERO
+    =========================== */
+    #hero {
+      position: relative;
+      height: 100vh; min-height: 560px;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+      background: #111;
+    }
+
+    #hero-video {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      opacity: 0.38;
+    }
+
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(160deg, rgba(140,28,28,0.55) 0%, rgba(10,10,10,0.70) 100%);
+    }
+
+    .hero-content {
+      position: relative; z-index: 2;
+      text-align: center; color: #fff;
+      padding: 0 24px;
+    }
+
+    .hero-logo {
+      height: 100px; margin: 0 auto 28px;
+    }
+
+    .hero-content h1 {
+      font-size: clamp(1.9rem, 4.5vw, 3.4rem);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      line-height: 1.15;
+      text-shadow: 0 2px 16px rgba(0,0,0,0.5);
+    }
+    .hero-content h1 span { color: #f0b0b0; }
+
+    .hero-content p {
+      font-size: 1.1rem;
+      margin-top: 18px;
+      color: rgba(255,255,255,0.82);
+      max-width: 580px;
+      margin-left: auto; margin-right: auto;
+    }
+
+    .hero-btn {
+      display: inline-block;
+      margin-top: 32px;
+      padding: 13px 38px;
+      background: var(--red);
+      color: #fff;
+      border-radius: 2px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: background 0.2s, transform 0.2s;
+      box-shadow: 0 4px 20px rgba(140,28,28,0.45);
+    }
+    .hero-btn:hover {
+      background: var(--red-mid); color: #fff;
+      transform: translateY(-2px);
+    }
+
+    .hero-scroll {
+      position: absolute; bottom: 32px; left: 50%;
+      transform: translateX(-50%); z-index: 2;
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+      color: rgba(255,255,255,0.4);
+      font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase;
+    }
+    .hero-scroll::after {
+      content: ''; display: block;
+      width: 1px; height: 36px;
+      background: rgba(255,255,255,0.25);
+    }
+
+    /* ===========================
+       EMPRESA
+    =========================== */
+    .empresa-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 64px; align-items: start;
+    }
+    .empresa-grid p { margin-bottom: 14px; font-size: 0.97rem; color: #666; }
+
+    .empresa-stats {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 16px; margin-top: 8px;
+    }
+
+    .stat-box {
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--red);
+      padding: 20px 20px;
+      border-radius: 0 4px 4px 0;
+      background: var(--white);
+    }
+    .stat-box .num {
+      font-size: 2rem; font-weight: 800; color: var(--dark); line-height: 1;
+    }
+    .stat-box .num span { color: var(--red); font-size: 1.2rem; }
+    .stat-box p { margin: 5px 0 0; font-size: 0.82rem; color: var(--muted); }
+
+    /* ===========================
+       MISIÓN — fondo claro
+    =========================== */
+    #mision { background: var(--red-light); padding: 72px 0; }
+
+    .mision-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 48px;
+    }
+
+    .mision-item {
+      border-top: 3px solid var(--red);
+      padding-top: 22px;
+      background: var(--white);
+      padding: 28px 28px 28px 28px;
+      border-radius: 0 0 4px 4px;
+      box-shadow: 0 2px 12px rgba(140,28,28,0.06);
+    }
+    .mision-item h3 {
+      color: var(--red); font-size: 0.88rem; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 14px;
+      border-top: 3px solid var(--red); padding-top: 18px; margin-top: -28px;
+      margin-left: -28px; margin-right: -28px; padding-left: 28px; padding-right: 28px;
+    }
+    .mision-item p { color: #666; font-size: 0.95rem; line-height: 1.75; }
+
+    /* ===========================
+       SERVICIOS
+    =========================== */
+    .servicios-grid {
+      display: grid; grid-template-columns: repeat(3,1fr); gap: 20px;
+    }
+
+    .servicio-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--red);
+      padding: 30px 26px;
+      border-radius: 0 0 4px 4px;
+      transition: box-shadow 0.25s, transform 0.25s;
+    }
+    .servicio-card:hover {
+      box-shadow: 0 8px 28px rgba(140,28,28,0.1);
+      transform: translateY(-4px);
+    }
+    .servicio-icon { font-size: 2rem; margin-bottom: 14px; line-height: 1; }
+    .servicio-card h3 { color: var(--dark); font-size: 1rem; font-weight: 700; margin-bottom: 10px; }
+    .servicio-card p  { font-size: 0.88rem; color: #777; line-height: 1.65; }
+
+    /* ===========================
+       OBRAS GRID
+    =========================== */
+    .obras-grid {
+      display: grid; grid-template-columns: repeat(4,1fr); gap: 14px;
+    }
+
+    .obra-card {
+      position: relative; overflow: hidden; border-radius: 3px;
+      aspect-ratio: 4/3; background: #ccc; cursor: pointer;
+    }
+    .obra-card img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.4s;
+    }
+    .obra-card:hover img { transform: scale(1.07); }
+
+    .obra-card .obra-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(20,0,0,0.82) 0%, rgba(0,0,0,0.1) 55%, transparent 100%);
+      transition: background 0.3s;
+    }
+    .obra-card:hover .obra-overlay {
+      background: linear-gradient(to top, rgba(140,28,28,0.88) 0%, rgba(140,28,28,0.35) 60%, rgba(0,0,0,0.15) 100%);
+    }
+
+    .obra-card .obra-info {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      padding: 14px 14px;
+    }
+    .obra-card h4 {
+      color: #fff; font-size: 0.8rem; font-weight: 700; line-height: 1.3; margin-top: 4px;
+    }
+    .obra-card small {
+      color: rgba(255,220,220,0.85); font-size: 0.68rem;
+      font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase;
+    }
+
+    /* ver más hint */
+    .obra-card .obra-hint {
+      position: absolute; top: 10px; right: 10px;
+      background: var(--red); color: #fff;
+      font-size: 0.65rem; font-weight: 700; letter-spacing: 0.06em;
+      text-transform: uppercase; padding: 4px 8px; border-radius: 2px;
+      opacity: 0; transform: translateY(-4px);
+      transition: opacity 0.25s, transform 0.25s;
+    }
+    .obra-card:hover .obra-hint { opacity: 1; transform: translateY(0); }
+
+    /* ===========================
+       MODAL DE PROYECTO
+    =========================== */
+    #modal-overlay {
+      position: fixed; inset: 0; z-index: 2000;
+      background: rgba(10,0,0,0.78);
+      display: flex; align-items: center; justify-content: center;
+      padding: 24px;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.28s;
+      backdrop-filter: blur(4px);
+    }
+    #modal-overlay.open { opacity: 1; pointer-events: all; }
+
+    #modal-box {
+      background: var(--white);
+      border-radius: 4px;
+      max-width: 860px; width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      display: grid; grid-template-columns: 1.1fr 1fr;
+      transform: scale(0.96) translateY(12px);
+      transition: transform 0.28s;
+      box-shadow: 0 24px 64px rgba(0,0,0,0.5);
+    }
+    #modal-overlay.open #modal-box { transform: scale(1) translateY(0); }
+
+    #modal-img-wrap {
+      position: relative; overflow: hidden; border-radius: 4px 0 0 4px;
+      min-height: 300px;
+      background: #eee;
+    }
+    #modal-img-wrap img {
+      width: 100%; height: 100%; object-fit: cover;
+      position: absolute; inset: 0;
+    }
+    #modal-img-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(140,28,28,0.55) 0%, transparent 50%);
+    }
+    #modal-cat {
+      position: absolute; bottom: 14px; left: 14px;
+      background: var(--red); color: #fff;
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase; padding: 5px 10px; border-radius: 2px;
+    }
+
+    #modal-body { padding: 36px 32px; }
+
+    #modal-close {
+      position: absolute; top: 14px; right: 14px;
+      background: rgba(140,28,28,0.9); border: none; cursor: pointer;
+      color: #fff; width: 34px; height: 34px; border-radius: 50%;
+      font-size: 1.1rem; display: flex; align-items: center; justify-content: center;
+      transition: background 0.2s;
+      z-index: 10;
+    }
+    #modal-close:hover { background: var(--red); }
+
+    #modal-title {
+      font-size: 1.3rem; font-weight: 700; color: var(--dark);
+      line-height: 1.3; margin-bottom: 16px;
+    }
+
+    .modal-meta {
+      display: flex; flex-direction: column; gap: 8px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 20px;
+    }
+    .modal-meta-item {
+      display: flex; gap: 8px; align-items: baseline;
+    }
+    .modal-meta-item .label {
+      font-size: 0.72rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.07em; color: var(--red); min-width: 90px;
+    }
+    .modal-meta-item .val {
+      font-size: 0.88rem; color: var(--mid);
+    }
+
+    #modal-desc {
+      font-size: 0.92rem; color: #666; line-height: 1.75; margin-bottom: 18px;
+    }
+
+    #modal-participation {
+      background: var(--red-light);
+      border-left: 3px solid var(--red);
+      padding: 14px 16px;
+      border-radius: 0 4px 4px 0;
+      font-size: 0.85rem; color: var(--mid); line-height: 1.6;
+    }
+    #modal-participation strong { color: var(--red); display: block; margin-bottom: 4px; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.07em; }
+
+    /* ===========================
+       CLIENTES
+    =========================== */
+    .clientes-grid {
+      display: grid; grid-template-columns: repeat(5,1fr); gap: 14px; align-items: center;
+    }
+
+    .cliente-logo {
+      background: var(--white);
+      border: 1px solid var(--border);
+      padding: 14px 16px;
+      border-radius: 3px;
+      display: flex; align-items: center; justify-content: center;
+      height: 76px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .cliente-logo:hover {
+      border-color: var(--red);
+      box-shadow: 0 2px 12px rgba(140,28,28,0.12);
+    }
+    .cliente-logo img {
+      max-height: 42px; width: auto;
+      filter: grayscale(100%); opacity: 0.6;
+      transition: filter 0.2s, opacity 0.2s;
+    }
+    .cliente-logo:hover img { filter: grayscale(0%); opacity: 1; }
+
+    /* ===========================
+       EQUIPO
+    =========================== */
+    .equipo-text p { margin-bottom: 14px; font-size: 0.97rem; color: #666; }
+
+    .cvs-list { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+
+    .cv-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 20px;
+      border: 2px solid var(--red); color: var(--red);
+      border-radius: 2px; font-size: 0.85rem; font-weight: 700;
+      letter-spacing: 0.04em;
+      transition: background 0.2s, color 0.2s;
+    }
+    .cv-btn:hover { background: var(--red); color: #fff; }
+
+    /* ===========================
+       CONTACTO — fondo claro
+    =========================== */
+    #contacto { background: var(--bg-alt); padding: 80px 0; }
+
+    .contacto-grid {
+      display: grid; grid-template-columns: 1fr 1.8fr; gap: 48px;
+    }
+
+    .contacto-data p { color: #666; font-size: 0.95rem; margin-bottom: 22px; }
+
+    .contacto-item { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 18px; }
+    .contacto-item .icon { color: var(--red); font-size: 1.1rem; margin-top: 2px; }
+    .contacto-item div { font-size: 0.92rem; color: var(--mid); }
+    .contacto-item div strong {
+      color: var(--dark); display: block;
+      font-size: 0.76rem; text-transform: uppercase;
+      letter-spacing: 0.07em; margin-bottom: 2px;
+    }
+
+    .mapa-wrap {
+      border-radius: 4px; overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 18px rgba(0,0,0,0.07);
+    }
+    .mapa-wrap iframe { display: block; width: 100%; height: 360px; border: 0; }
+
+    /* ===========================
+       FOOTER
+    =========================== */
+    footer {
+      background: var(--dark); color: rgba(255,255,255,0.4);
+      text-align: center; padding: 28px 24px;
+      font-size: 0.82rem;
+      border-top: 3px solid var(--red);
+    }
+    footer span { color: #c06060; }
+
+    /* ===========================
+       RESPONSIVE
+    =========================== */
+    @media (max-width: 900px) {
+      .empresa-grid, .mision-grid, .contacto-grid { grid-template-columns: 1fr; gap: 32px; }
+      .servicios-grid { grid-template-columns: 1fr 1fr; }
+      .obras-grid { grid-template-columns: repeat(2,1fr); }
+      .clientes-grid { grid-template-columns: repeat(3,1fr); }
+      #modal-box { grid-template-columns: 1fr; }
+      #modal-img-wrap { min-height: 220px; border-radius: 4px 4px 0 0; }
+    }
+    @media (max-width: 600px) {
+      .nav-links { display: none; }
+      .servicios-grid { grid-template-columns: 1fr; }
+      .obras-grid { grid-template-columns: repeat(2,1fr); }
+      .clientes-grid { grid-template-columns: repeat(2,1fr); }
+      .empresa-stats { grid-template-columns: 1fr; }
+      #modal-body { padding: 24px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav id="navbar">
+    <div class="nav-inner">
+      <img src="img/logo.png" alt="CIC Ingeniería &amp; Construcción" class="nav-logo">
+      <ul class="nav-links">
+        <li><a href="#empresa">Empresa</a></li>
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#obras">Obras</a></li>
+        <li><a href="#clientes">Clientes</a></li>
+        <li><a href="#equipo">Equipo</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <video id="hero-video" autoplay muted loop playsinline>
+      <source src="img/main.webm" type="video/webm">
+      <source src="img/main.mp4"  type="video/mp4">
+    </video>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <img src="img/logo.png" alt="CIC Logo" class="hero-logo">
+      <h1>Ingeniería &amp; <span>Construcción</span></h1>
+      <p>Soluciones integrales en estructuras, arquitectura y dirección técnica de obras industriales y civiles en Argentina.</p>
+      <a href="#empresa" class="hero-btn">Conocenos</a>
+    </div>
+    <div class="hero-scroll">Scroll</div>
+  </section>
+
+  <!-- EMPRESA -->
+  <section id="empresa" class="section">
+    <div class="container">
+      <div class="empresa-grid">
+        <div>
+          <h2 class="section-title">Quiénes <span>Somos</span></h2>
+          <div class="divider"></div>
+          <p>CIC Ingeniería &amp; Construcción es una empresa argentina de servicios de Ingeniería, Arquitectura, Gerenciamiento y Dirección técnica de obras civiles e industriales.</p>
+          <p>Posee los recursos humanos, tecnológicos y financieros necesarios para ejecutar sus proyectos, integrando todas las etapas: desde la planificación, arquitectura e ingeniería hasta la construcción y gerenciamiento del proyecto.</p>
+          <p>Cuenta con un equipo de proyectistas capacitados en AutoCAD, SAP2000, Robot Structural, Tekla Structures y otras herramientas de vanguardia.</p>
+        </div>
+        <div>
+          <h2 class="section-title">Nuestra <span>Historia</span></h2>
+          <div class="divider"></div>
+          <p>Desde 2007, el Ing. Civil <strong>Juan Eduardo Camargo</strong> —egresado de la UBA— trabajó en proyecto y cálculo de estructuras en destacados estudios y grandes empresas nacionales e internacionales.</p>
+          <p>Con la experiencia acumulada en obras de envergadura, fundó su propio estudio integrando un staff de profesionales distribuidos estratégicamente en todo el país.</p>
+          <div class="empresa-stats">
+            <div class="stat-box">
+              <div class="num">+17<span> años</span></div>
+              <p>de experiencia en el sector</p>
+            </div>
+            <div class="stat-box">
+              <div class="num">+30<span></span></div>
+              <p>proyectos ejecutados</p>
+            </div>
+            <div class="stat-box">
+              <div class="num">13<span></span></div>
+              <p>empresas clientes</p>
+            </div>
+            <div class="stat-box">
+              <div class="num">ARG<span> &amp; INT</span></div>
+              <p>alcance nacional e internacional</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MISIÓN -->
+  <section id="mision">
+    <div class="container">
+      <h2 class="section-title">Misión &amp; <span>Política</span></h2>
+      <div class="divider"></div>
+      <div class="mision-grid">
+        <div class="mision-item">
+          <h3>Nuestra Misión</h3>
+          <p>Proporcionar a la sociedad soluciones innovadoras y eficaces de elevado contenido tecnológico para la realización de proyectos de Arquitectura, Ingeniería y Construcción, siendo la empresa con el mejor tiempo de respuesta en proyectos estructurales, creando valor y satisfaciendo las expectativas de nuestros clientes.</p>
+        </div>
+        <div class="mision-item">
+          <h3>Política de Calidad</h3>
+          <p>Procurar la satisfacción total del cliente, promoviendo la mejora continua en todos los procesos y garantizando el bienestar de los profesionales y colaboradores, siendo reconocidos por la excelencia técnica y el compromiso con la seguridad en cada obra.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICIOS -->
+  <section id="servicios" class="section section-alt">
+    <div class="container">
+      <h2 class="section-title">Nuestros <span>Servicios</span></h2>
+      <div class="divider"></div>
+      <p class="section-lead">Ofrecemos soluciones integrales en ingeniería estructural, arquitectura y construcción, adaptadas a cada proyecto.</p>
+      <div class="servicios-grid">
+        <div class="servicio-card">
+          <div class="servicio-icon">🏗</div>
+          <h3>Cálculo Estructural</h3>
+          <p>Diseño y cálculo de estructuras metálicas y de hormigón armado. Optimización de plazos y costos, estructuras de grandes claros e ingeniería de valor desde el primer contacto.</p>
+        </div>
+        <div class="servicio-card">
+          <div class="servicio-icon">🔍</div>
+          <h3>Revisión Estructural</h3>
+          <p>Inspecciones y dictámenes para detectar vulnerabilidades y daños. Métodos destructivos y no destructivos para garantizar la seguridad del inmueble.</p>
+        </div>
+        <div class="servicio-card">
+          <div class="servicio-icon">📐</div>
+          <h3>Arquitectura</h3>
+          <p>Equipo especializado que combina arquitectura, estructuras e instalaciones. Diseño en edificios singulares, complejos y proyectos de urbanismo.</p>
+        </div>
+        <div class="servicio-card">
+          <div class="servicio-icon">📋</div>
+          <h3>Proyecto Ejecutivo</h3>
+          <p>Conjunto completo de documentos: planos, cálculos y especificaciones para la correcta ejecución de obra, integrando todas las disciplinas.</p>
+        </div>
+        <div class="servicio-card">
+          <div class="servicio-icon">⚖️</div>
+          <h3>Peritajes y Dictámenes</h3>
+          <p>Estudios por ingenieros especialistas para determinar causas de daños y brindar soluciones que garanticen la seguridad de la construcción.</p>
+        </div>
+        <div class="servicio-card">
+          <div class="servicio-icon">🏢</div>
+          <h3>Obras — Llave en Mano</h3>
+          <p>Construcción por ajuste alzado. Dirección de obra y asesoramiento técnico integral al cliente desde la idea hasta la entrega final.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OBRAS -->
+  <section id="obras" class="section">
+    <div class="container">
+      <h2 class="section-title">Proyectos <span>Destacados</span></h2>
+      <div class="divider"></div>
+      <p class="section-lead">Hacé clic en cada obra para ver más detalles del proyecto.</p>
+      <div class="obras-grid" id="obras-grid">
+        <!-- renderizado desde data.json -->
+      </div>
+    </div>
+  </section>
+
+  <!-- CLIENTES -->
+  <section id="clientes" class="section section-alt">
+    <div class="container">
+      <h2 class="section-title">Nuestros <span>Clientes</span></h2>
+      <div class="divider"></div>
+      <p class="section-lead">Empresas e instituciones que confían en nuestra ingeniería.</p>
+      <div class="clientes-grid" id="clientes-grid">
+        <!-- renderizado desde data.json -->
+      </div>
+    </div>
+  </section>
+
+  <!-- EQUIPO -->
+  <section id="equipo" class="section">
+    <div class="container">
+      <h2 class="section-title">Recursos <span>Humanos</span></h2>
+      <div class="divider"></div>
+      <div class="equipo-text">
+        <p>CIC Ingeniería y Construcción cuenta con un sólido equipo de profesionales distribuidos en centros estratégicos del país, con los recursos tecnológicos de última generación para proveer servicios con altos estándares de calidad y una excelente relación costo-beneficio.</p>
+        <p>La base fundamental de la empresa son sus recursos humanos, donde se conjuga experiencia y juventud junto a modernos sistemas de gestión del conocimiento. Los profesionales del estudio se especializan en AutoCAD, SAP2000, Robot Structural, Tekla Structures y otras plataformas de diseño y cálculo.</p>
+        <div class="cvs-list">
+          <a href="../images/CV_JEC.pdf" target="_blank" class="cv-btn">📄 Ing. Juan E. Camargo</a>
+          <a href="../images/CV_VPF.pdf" target="_blank" class="cv-btn">📄 CV — Profesional 2</a>
+          <a href="../images/CV_SRI.pdf" target="_blank" class="cv-btn">📄 CV — Profesional 3</a>
+          <a href="../images/CV_AMI.pdf" target="_blank" class="cv-btn">📄 Anibal Miro (Admin.)</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section id="contacto">
+    <div class="container">
+      <h2 class="section-title">Contacto</h2>
+      <div class="divider"></div>
+      <div class="contacto-grid">
+        <div class="contacto-data">
+          <p>Ante cualquier consulta sobre proyectos, servicios o presupuestos, no dudes en comunicarte con nosotros.</p>
+          <div class="contacto-item">
+            <span class="icon">📍</span>
+            <div><strong>Ubicación</strong>Argentina</div>
+          </div>
+          <div class="contacto-item">
+            <span class="icon">✉️</span>
+            <div>
+              <strong>Email</strong>
+              <a href="mailto:info@cicingenieria.com.ar">info@cicingenieria.com.ar</a>
+            </div>
+          </div>
+          <div class="contacto-item">
+            <span class="icon">🏛</span>
+            <div><strong>Razón Social</strong>CIC Ingeniería &amp; Construcción SRL</div>
+          </div>
+        </div>
+        <div class="mapa-wrap">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d800.5550491486827!2d-64.28159299999999!3d-36.621086!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzbCsDM3JzE1LjkiUyA2NMKwMTYnNTMuNyJX!5e0!3m2!1ses!2sar!4v1440113935278"
+            allowfullscreen loading="lazy" title="Ubicación CIC">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>&copy; 2024 <span>CIC Ingeniería &amp; Construcción SRL</span>. Todos los derechos reservados.</p>
+  </footer>
+
+  <!-- MODAL -->
+  <div id="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div id="modal-box">
+      <div id="modal-img-wrap">
+        <img id="modal-img" src="" alt="">
+        <div id="modal-img-overlay"></div>
+        <span id="modal-cat"></span>
+      </div>
+      <div id="modal-body">
+        <button id="modal-close" aria-label="Cerrar">✕</button>
+        <h2 id="modal-title"></h2>
+        <div class="modal-meta" id="modal-meta"></div>
+        <p id="modal-desc"></p>
+        <div id="modal-participation"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===========================
+       JAVASCRIPT
+  =========================== -->
+  <script>
+    // ---- Navbar scroll shadow ----
+    window.addEventListener('scroll', () => {
+      document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 40);
+    });
+
+    // ---- Load data.json and render ----
+    fetch('data.json')
+      .then(r => r.json())
+      .then(data => {
+        renderProjects(data.projects);
+        renderClients(data.clients);
+      })
+      .catch(err => {
+        console.warn('No se pudo cargar data.json:', err);
+      });
+
+    // ---- Render projects ----
+    function renderProjects(projects) {
+      const grid = document.getElementById('obras-grid');
+      grid.innerHTML = projects.map((p, i) => `
+        <div class="obra-card" data-idx="${i}" role="button" tabindex="0" aria-label="Ver detalle: ${p.title}">
+          <img src="${p.image}" alt="${p.title}" loading="lazy">
+          <div class="obra-overlay"></div>
+          <span class="obra-hint">Ver más</span>
+          <div class="obra-info">
+            <small>${p.client} · ${p.year}</small>
+            <h4>${p.title}</h4>
+          </div>
+        </div>
+      `).join('');
+
+      // store data on elements for modal
+      grid.querySelectorAll('.obra-card').forEach((card, i) => {
+        const p = projects[i];
+        card.addEventListener('click', () => openModal(p));
+        card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') openModal(p); });
+      });
+    }
+
+    // ---- Render clients ----
+    function renderClients(clients) {
+      const grid = document.getElementById('clientes-grid');
+      grid.innerHTML = clients.map(c => `
+        <div class="cliente-logo" title="${c.name}">
+          <img src="${c.logo}" alt="${c.name}" loading="lazy">
+        </div>
+      `).join('');
+    }
+
+    // ---- Modal logic ----
+    const overlay  = document.getElementById('modal-overlay');
+    const modalImg = document.getElementById('modal-img');
+    const modalCat = document.getElementById('modal-cat');
+    const modalTitle = document.getElementById('modal-title');
+    const modalMeta  = document.getElementById('modal-meta');
+    const modalDesc  = document.getElementById('modal-desc');
+    const modalPart  = document.getElementById('modal-participation');
+    const closeBtn   = document.getElementById('modal-close');
+
+    function openModal(p) {
+      modalImg.src = p.image;
+      modalImg.alt = p.title;
+      modalCat.textContent = p.category;
+      modalTitle.textContent = p.title;
+
+      modalMeta.innerHTML = [
+        ['Cliente',       p.client],
+        ['Contratista',   p.contractor],
+        ['Año',           p.year],
+        ['Ubicación',     p.location],
+      ].map(([label, val]) => `
+        <div class="modal-meta-item">
+          <span class="label">${label}</span>
+          <span class="val">${val}</span>
+        </div>
+      `).join('');
+
+      modalDesc.textContent = p.description;
+
+      modalPart.innerHTML = `<strong>Participación CIC</strong>${p.participation}`;
+
+      overlay.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      closeBtn.focus();
+    }
+
+    function closeModal() {
+      overlay.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    closeBtn.addEventListener('click', closeModal);
+    overlay.addEventListener('click', e => { if (e.target === overlay) closeModal(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+  </script>
+</body>
+</html>
